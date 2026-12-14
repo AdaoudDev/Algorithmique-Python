@@ -6,6 +6,7 @@ class Reseau:
         self.file_evenements = []
         self.messages = 0
         self.pannes = []
+        self.temps = 0
         
 
     def executer(self, initiateurs):
