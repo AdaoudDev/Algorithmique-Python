@@ -7,3 +7,7 @@ Ce projet est développé dans le cadre du cours Algorithmes et Compléxités II
 Le sujet principal de ce répo est de compléter les exercices du TP mis en pdf en racine du projet. Il est divisé en Parties contenant des exercices portant sur le thème de l'agorithmique répartie et les algorithmes et notions correspondants
 
 Ce fichier sera rempli au fur et à mesure par moi même pour répondre aux questions posées par le TP.
+
+## Questions TP
+### Partie 1, exercice 1
+Deux événements d’horloges différentes sont-ils forcément liés causalement 
