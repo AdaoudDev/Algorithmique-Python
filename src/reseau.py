@@ -14,6 +14,7 @@ class Reseau:
         self.temps = 0
         self.messages = 0
         self.pannes = set()
+        self.derniere_arrivee = {}
 
         for p in self.processus.values():
             p.reseau = self
@@ -24,7 +25,8 @@ class Reseau:
 
     def envoyer(self, src, dest, contenu):
         delai = self.rng.randint(1, self.delai_max)
-        arrivee = self.temps + delai
+        arrivee = max(self.temps + delai, self.derniere_arrivee.get((src, dest), 0))
+        self.derniere_arrivee[(src, dest)] = arrivee
         self.messages += 1
         self.ajouter_evenement(arrivee, "message", dest, (src, contenu))
 
