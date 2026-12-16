@@ -1,0 +1,13 @@
+Exercice 2.3 - Vague sur un anneau oriente, initiateur 0
+delai_max = 10
+
+graine | n   | messages | horloge decision | instant decision
+1      | 5   | 5        | 11               | 22
+1      | 20  | 20       | 41               | 110
+1      | 100 | 100      | 201              | 572
+2      | 5   | 5        | 11               | 14
+2      | 20  | 20       | 41               | 117
+2      | 100 | 100      | 201              | 622
+3      | 5   | 5        | 11               | 32
+3      | 20  | 20       | 41               | 137
+3      | 100 | 100      | 201              | 598
