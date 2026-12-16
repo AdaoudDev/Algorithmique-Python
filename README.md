@@ -10,4 +10,6 @@ Ce fichier sera rempli au fur et à mesure par moi même pour répondre aux ques
 
 ## Questions TP
 ### Partie 1, exercice 1
-Deux événements d’horloges différentes sont-ils forcément liés causalement 
+Deux événements d’horloges différentes sont-ils forcément liés causalement ?
+
+Non, les évenements ayant des horloges différentes peuvent faire parties de deux différentes chaînes complètements différentes. Comme par exemple un processus A qui ping un processus B à H=7, et un processus C qui ping un processus D à H=8 mais les pings proviennent de deux chaînes d'évennements complètements séparés.
