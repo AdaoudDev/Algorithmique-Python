@@ -1,0 +1,10 @@
+Exercice 9 : palindrome en espace logarithmique
+
+9.1 comparaison avec mot == mot[::-1] (graine 1)
+mots testes : 10000 (dont 6534 palindromes)
+memes reponses : 10000 / 10000
+
+9.2 bits de travail pour les deux indices
+n = 10 : 4 bits par indice, 8 bits au total
+n = 1000 : 10 bits par indice, 20 bits au total
+n = 1000000 : 20 bits par indice, 40 bits au total
