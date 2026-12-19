@@ -134,3 +134,16 @@ On a ajouté un paramètre delai au Reseau : si on lui donne une fonction delai(
 Ça suit exactement (n² + 5n − 8)/2, donc l'ordre de grandeur est n². Vu que sur une ligne |E| = n − 1, n² c'est à peu près n·|E|, donc la borne du cours est atteinte en ordre de grandeur, avec une constante d'environ 1/2 (le rapport messages / (n·|E|) passe de 0,79 à 0,54 et tend vers 1/2).
 Ça vient du fait que vers la gauche les vagues arrivent dans l'ordre croissant : le processus j reçoit d'abord la vague j + 1, puis j + 2, etc. Chaque nouvelle vague est plus grande que la précédente donc il la rejoint à chaque fois et la propage. Chaque vague w fait donc w sauts avant de s'éteindre, et 1 + 2 + ... + (n − 1) ≈ n²/2.
 Une vague isolée (un seul initiateur) coûte 2|E| = 2(n − 1) messages, soit 18, 38, 78 et 158. C'est juste un écho normal, donc linéaire en n.
+
+### Partie 2 Bonus
+
+Implémentez HirschbergSinclair et mesurez les messages pour n = 16, 64 et 256 (permutation aléatoire des identifiants). Comparez à 8 n log2 n et à Chang-Roberts, en moyenne et dans le pire cas.
+On a lancé Hirschberg-Sinclair sur un anneau bidirectionnel avec tous les processus initiateurs, delai_max = 10, graine du réseau 1 et 50 permutations tirées avec la graine 1 (résultats dans results/bonus.txt). Pour HS on compte tous les messages (sondes + réponses), pour Chang-Roberts seulement les messages d'élection. Le plus grand identifiant est toujours élu.
+- n = 16 : HS moyenne 207, max observé 242, borne 8 n log2 n = 512. CR moyenne 52, pire cas 136
+- n = 64 : HS moyenne 1233, max observé 1373, borne 3072. CR moyenne 296, pire cas 2080
+- n = 256 : HS moyenne 6475, max observé 6920, borne 16384. CR moyenne 1539, pire cas 32896
+
+HS reste toujours sous la borne 8 n log2 n, on est à environ 40 % de la borne en moyenne.
+En moyenne, Chang-Roberts est meilleur : il envoie environ 4 fois moins de messages. CR coûte en moyenne n x Hn ≈ n ln n, alors que HS fait des allers-retours de sondes à chaque phase, donc la constante devant n log n est plus grande.
+Dans le pire cas par contre, HS est bien meilleur quand n grandit. Le pire cas de CR c'est les identifiants décroissants, qui coûtent n(n + 1)/2 donc c'est quadratique, alors que HS reste en O(n log n). Pour n = 256, ça fait 32896 messages pour CR contre 6920 au plus pour HS. Pour n = 16 par contre, le pire cas de CR (136) est encore plus petit que la moyenne de HS, donc HS n'est intéressant que pour des grands anneaux.
+Le max observé de HS c'est le maximum sur nos 50 permutations et les deux ordres triés, ce n'est pas forcément le vrai pire cas. La garantie qu'on a, c'est la borne 8 n log2 n.
