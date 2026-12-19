@@ -51,3 +51,21 @@ def graphe_connexe_aleatoire(n, m, graine):
     for i in g:
         g[i].sort()
     return g
+
+
+def est_arbre_couvrant(g, racine, peres):
+    if peres.get(racine) is not None:
+        return False
+    for p in g:
+        if p == racine:
+            continue
+        if peres.get(p) not in g[p]:
+            return False
+        vus = set()
+        courant = p
+        while courant != racine:
+            if courant in vus:
+                return False
+            vus.add(courant)
+            courant = peres[courant]
+    return True
