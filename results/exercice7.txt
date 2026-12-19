@@ -1,0 +1,32 @@
+Exercice 7 - Bully sur un reseau complet
+delai_max = 10, T = 20, graines [1, 2, 3]
+les messages envoyes a un processus en panne sont comptes
+
+cas                         | n  | graine | messages | leader elu
+panne n-1, detection par 0  | 5  | 1      | 20       | 3
+panne n-1, detection par 0  | 5  | 2      | 20       | 3
+panne n-1, detection par 0  | 5  | 3      | 20       | 3
+panne n-1, detection par 0  | 10 | 1      | 90       | 8
+panne n-1, detection par 0  | 10 | 2      | 90       | 8
+panne n-1, detection par 0  | 10 | 3      | 90       | 8
+panne n-1, detection par 0  | 20 | 1      | 380      | 18
+panne n-1, detection par 0  | 20 | 2      | 380      | 18
+panne n-1, detection par 0  | 20 | 3      | 380      | 18
+panne n-1, detection par n-2 | 5  | 1      | 5        | 3
+panne n-1, detection par n-2 | 5  | 2      | 5        | 3
+panne n-1, detection par n-2 | 5  | 3      | 5        | 3
+panne n-1, detection par n-2 | 10 | 1      | 10       | 8
+panne n-1, detection par n-2 | 10 | 2      | 10       | 8
+panne n-1, detection par n-2 | 10 | 3      | 10       | 8
+panne n-1, detection par n-2 | 20 | 1      | 20       | 18
+panne n-1, detection par n-2 | 20 | 2      | 20       | 18
+panne n-1, detection par n-2 | 20 | 3      | 20       | 18
+pannes n-1 et n-2, par 0    | 5  | 1      | 16       | 2
+pannes n-1 et n-2, par 0    | 5  | 2      | 16       | 2
+pannes n-1 et n-2, par 0    | 5  | 3      | 16       | 2
+pannes n-1 et n-2, par 0    | 10 | 1      | 81       | 7
+pannes n-1 et n-2, par 0    | 10 | 2      | 81       | 7
+pannes n-1 et n-2, par 0    | 10 | 3      | 81       | 7
+pannes n-1 et n-2, par 0    | 20 | 1      | 361      | 17
+pannes n-1 et n-2, par 0    | 20 | 2      | 361      | 17
+pannes n-1 et n-2, par 0    | 20 | 3      | 361      | 17

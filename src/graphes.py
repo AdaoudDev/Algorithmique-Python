@@ -20,6 +20,13 @@ def anneau_bidirectionnel(n):
     return g
 
 
+def graphe_complet(n):
+    g = {}
+    for i in range(n):
+        g[i] = [j for j in range(n) if j != i]
+    return g
+
+
 def arbre_aleatoire(n, graine):
     rng = random.Random(graine)
     g = {i: [] for i in range(n)}
