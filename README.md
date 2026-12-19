@@ -167,3 +167,38 @@ Quand on multiplie n par 1000, on ajoute seulement 10 bits par indice. L'espace 
 Pourquoi la version mot[::-1] n'est-elle pas en espace logarithmique ?
 
 Parce que mot[::-1] crée une copie complète du mot à l'envers. Cette copie n'est pas dans l'entrée (qui est en lecture seule) mais dans l'espace de travail, et elle fait n caractères. Donc cette version utilise un espace en O(n), linéaire et pas logarithmique. Pour n = 10^6, ça fait environ 8 millions de bits (un octet par caractère) contre 40 bits pour notre version avec deux indices.
+
+### Partie 3 Exercice 10
+
+Écrivez stcon_bfs(n, succ, s, t). Complexité en temps et en espace ?
+
+On fait un parcours en largeur depuis s avec un tableau vu et une file, et on répond vrai si on tombe sur t. Chaque sommet entre au plus une fois dans la file et chaque arc est regardé une fois, donc le temps est en O(n + m) avec m le nombre d'arcs. Pour l'espace, il faut le tableau vu et la file, donc O(n).
+
+Écrivez stcon_devine(n, succ, s, t, choix), qui exécute une branche du calcul non déterministe : choix(courant, etape) désigne le successeur choisi. Quelles variables sont conservées ? Combien de bits ?
+
+On part de s et à chaque étape choix(courant, etape) donne l'indice du successeur à prendre dans succ[courant]. Si l'indice n'existe pas, la branche échoue. On s'arrête au bout de n étapes, et on répond vrai si on est arrivé sur t.
+On ne garde que deux variables : courant (un sommet entre 0 et n − 1) et etape (entre 0 et n). Le choix n'est pas stocké, c'est l'oracle qui le donne. Ça fait environ 2⌈log2 n⌉ bits, donc de l'espace logarithmique, c'est pour ça que STCON est dans NL.
+
+Écrivez stcon_toutes_branches(n, succ, s, t), qui essaie toutes les suites de choix. Pourquoi n étapes suffisent-elles ? Combien de branches ?
+
+On essaie toutes les suites de n indices entre 0 et d − 1, avec d le degré sortant maximal, et on lance stcon_devine avec chaque suite. On renvoie vrai dès qu'une branche arrive sur t, et le nombre de branches essayées.
+n étapes suffisent parce que s'il existe un chemin de s à t, il existe aussi un chemin simple (on enlève les boucles). Un chemin simple ne passe jamais deux fois par le même sommet, donc il a au plus n − 1 arcs.
+Le nombre de branches est d^n, donc exponentiel. Sur notre graphe sans chemin, d = n − 2, ce qui donne 4^6 = 4096, 5^7 = 78125 et 6^8 = 1679616 branches.
+
+Écrivez savitch(n, succ, u, v, k) : existe-t-il un chemin de u à v de longueur au plus 2^k ? Passez par un sommet milieu w. Donnez la profondeur de récursion, l'espace et le temps.
+
+Si k = 0, on regarde juste si u = v ou s'il y a un arc de u vers v. Sinon, on essaie chaque sommet w comme milieu : il y a un chemin de longueur au plus 2^k si savitch(u, w, k − 1) et savitch(w, v, k − 1) sont vrais. Pour STCON on appelle savitch avec k = ⌈log2 n⌉, car un chemin simple a moins de n arcs.
+La profondeur de récursion est k = ⌈log2 n⌉. À chaque niveau on garde u, v, w et k, donc O(log n) bits. L'espace total est donc en O(log² n).
+Pour le temps, chaque appel fait au plus 2n appels au niveau d'en dessous, donc au plus (2n)^k = n^O(log n) appels. Ce n'est pas polynomial, mais c'est beaucoup moins que d^n.
+
+Vérifiez l'accord des trois méthodes sur 100 graphes aléatoires de 7 sommets. Mesurez ensuite les temps pour n = 6, 7 et 8 sur le graphe où t = n - 1 n'a aucun arc entrant et où les autres sommets sont tous reliés. Reliez les résultats à NL ⊆ P et au théorème de Savitch.
+
+On a tiré 100 graphes orientés de 7 sommets avec la graine 1 (résultats dans results/exercice10.txt). 59 ont un chemin de s à t et 41 n'en ont pas, et les trois méthodes donnent la même réponse sur les 100 graphes.
+Sur le graphe sans chemin :
+- n = 6 : bfs 2 µs, toutes les branches 0,006 s (4096 branches), savitch 0,1 ms (564 appels)
+- n = 7 : bfs 5 µs, toutes les branches 0,127 s (78125 branches), savitch 0,1 ms (862 appels)
+- n = 8 : bfs 7 µs, toutes les branches 2,99 s (1679616 branches), savitch 0,2 ms (1250 appels)
+
+Le bfs est en temps polynomial, donc STCON est dans P. Comme STCON est NL-complet, ça donne NL ⊆ P.
+Essayer toutes les branches c'est la façon naïve de simuler le non déterminisme, et ça explose : le temps est multiplié par environ 20 à chaque fois qu'on ajoute un sommet.
+Savitch simule aussi le non déterminisme de façon déterministe, mais en espace O(log² n). C'est le théorème de Savitch : NL ⊆ SPACE(log² n), et plus généralement NSPACE(s) ⊆ SPACE(s²). Ici Savitch est rapide parce que k = 3 pour n = 6, 7 et 8, et que le "et" s'arrête dès que la première moitié est fausse. La borne (2n)^k reste un pire cas.

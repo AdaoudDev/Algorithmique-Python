@@ -1,0 +1,19 @@
+Exercice 10 : STCON
+
+10.5 accord des trois methodes sur 100 graphes de 7 sommets (graine 1)
+graphes avec un chemin : 59, sans chemin : 41
+les trois methodes sont d'accord : 100 / 100
+
+10.5 temps sur le graphe ou t = n - 1 n'a aucun arc entrant (s = 0)
+n = 6
+  bfs : False en 0.000002 s
+  toutes les branches : False en 0.006 s (4096 branches)
+  savitch : False en 0.0001 s (k = 3, 564 appels)
+n = 7
+  bfs : False en 0.000003 s
+  toutes les branches : False en 0.126 s (78125 branches)
+  savitch : False en 0.0001 s (k = 3, 862 appels)
+n = 8
+  bfs : False en 0.000005 s
+  toutes les branches : False en 2.990 s (1679616 branches)
+  savitch : False en 0.0002 s (k = 3, 1250 appels)
