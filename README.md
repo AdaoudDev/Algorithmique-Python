@@ -147,3 +147,23 @@ HS reste toujours sous la borne 8 n log2 n, on est à environ 40 % de la borne e
 En moyenne, Chang-Roberts est meilleur : il envoie environ 4 fois moins de messages. CR coûte en moyenne n x Hn ≈ n ln n, alors que HS fait des allers-retours de sondes à chaque phase, donc la constante devant n log n est plus grande.
 Dans le pire cas par contre, HS est bien meilleur quand n grandit. Le pire cas de CR c'est les identifiants décroissants, qui coûtent n(n + 1)/2 donc c'est quadratique, alors que HS reste en O(n log n). Pour n = 256, ça fait 32896 messages pour CR contre 6920 au plus pour HS. Pour n = 16 par contre, le pire cas de CR (136) est encore plus petit que la moyenne de HS, donc HS n'est intéressant que pour des grands anneaux.
 Le max observé de HS c'est le maximum sur nos 50 permutations et les deux ordres triés, ce n'est pas forcément le vrai pire cas. La garantie qu'on a, c'est la borne 8 n log2 n.
+
+### Partie 3 Exercice 9
+
+Écrivez est_palindrome_logspace(mot) qui n'utilise que deux indices. Comparez à mot == mot[::-1] sur des mots aléatoires.
+
+On utilise deux indices : i qui part du début et j qui part de la fin. Tant que i < j, on compare mot[i] et mot[j], si c'est différent on répond faux, sinon on avance i et on recule j. On ne fait que lire l'entrée, on ne crée aucune nouvelle chaîne.
+On a comparé avec mot == mot[::-1] sur 10000 mots aléatoires sur l'alphabet {a, b} avec la graine 1 (résultats dans results/exercice9.txt). Un mot sur deux est construit exprès pour être un palindrome, pour ne pas avoir que des mots qui ne le sont pas. Au total il y a 6534 palindromes, et les deux versions donnent la même réponse sur les 10000 mots.
+
+Écrivez bits_de_travail(n), nombre de bits nécessaires pour les deux indices. Donnez sa valeur pour n = 10, 1000 et 10^6.
+
+Un indice va de 0 à n − 1, donc il lui faut ⌈log2 n⌉ bits. Avec deux indices ça fait 2⌈log2 n⌉ bits :
+- n = 10 : 4 bits par indice, donc 8 bits
+- n = 1000 : 10 bits par indice, donc 20 bits
+- n = 10^6 : 20 bits par indice, donc 40 bits
+
+Quand on multiplie n par 1000, on ajoute seulement 10 bits par indice. L'espace de travail est bien en O(log n).
+
+Pourquoi la version mot[::-1] n'est-elle pas en espace logarithmique ?
+
+Parce que mot[::-1] crée une copie complète du mot à l'envers. Cette copie n'est pas dans l'entrée (qui est en lecture seule) mais dans l'espace de travail, et elle fait n caractères. Donc cette version utilise un espace en O(n), linéaire et pas logarithmique. Pour n = 10^6, ça fait environ 8 millions de bits (un octet par caractère) contre 40 bits pour notre version avec deux indices.
