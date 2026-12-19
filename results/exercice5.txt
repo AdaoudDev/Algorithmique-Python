@@ -1,0 +1,15 @@
+Exercice 5.2 - PIF sur 10 graphes aleatoires, racine 0
+delai_max = 10, graines [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] (taille, valeurs, graphe et reseau)
+valeurs tirees dans [1, 100]
+
+graine | n  | |E| | somme attendue | somme obtenue | max attendu | max obtenu | messages | 2|E| | somme avec erreur_cours
+0      | 17 | 29  | 799            | 799           | 97          | 97         | 58       | 58   | 400
+1      | 9  | 17  | 521            | 521           | 98          | 98         | 34       | 34   | 366
+2      | 6  | 6   | 301            | 301           | 95          | 95         | 12       | 12   | 120
+3      | 12 | 20  | 614            | 614           | 81          | 81         | 40       | 40   | 296
+4      | 12 | 15  | 523            | 523           | 98          | 98         | 30       | 30   | 216
+5      | 24 | 31  | 1276           | 1276          | 100         | 100        | 62       | 62   | 589
+6      | 30 | 34  | 1724           | 1724          | 99          | 99         | 68       | 68   | 433
+7      | 15 | 18  | 584            | 584           | 84          | 84         | 36       | 36   | 208
+8      | 12 | 16  | 476            | 476           | 91          | 91         | 32       | 32   | 273
+9      | 19 | 37  | 925            | 925           | 94          | 94         | 74       | 74   | 540
