@@ -1,0 +1,7 @@
+Exercice 12 : reduction de CLIQUE a VERTEX COVER
+
+12.4 equivalence sur 300 instances aleatoires, n entre 1 et 7 (graine 1)
+p tire au hasard dans [0, 1], k tire au hasard entre 0 et n
+instances par n : n = 1 : 46, n = 2 : 42, n = 3 : 44, n = 4 : 41, n = 5 : 40, n = 6 : 46, n = 7 : 41
+reponse oui : 208, reponse non : 92
+CLIQUE et VERTEX COVER donnent la meme reponse : 300 / 300
