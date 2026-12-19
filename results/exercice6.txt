@@ -1,0 +1,8 @@
+Exercice 6.2 - Chang-Roberts sur un anneau oriente, tous initiateurs
+delai_max = 10, graine du reseau 1, 200 permutations tirees avec la graine 1
+seuls les messages d'election sont comptes (l'annonce ajoute n messages)
+
+n   | croissant | 2n-1 | decroissant | n(n+1)/2 | moyenne permutations | n ln n  | n H_n
+10  | 19        | 19   | 55          | 55       | 29.5                 | 23.0    | 29.3
+50  | 99        | 99   | 1275        | 1275     | 222.2                | 195.6   | 225.0
+100 | 199       | 199  | 5050        | 5050     | 513.0                | 460.5   | 518.7

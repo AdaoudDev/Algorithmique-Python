@@ -1,7 +1,15 @@
-Ahmad Daoud
+Ahmad Daoud (seul)
+
+# Honnetetée IA 
+
+J'ai utilisé de l'IA dans ce projet. Cependant, au début de la conversation, je lui ai indiqué de ne jamais généré de code dans le répo directement. Tout bout de code est passé par mois au moins et je n'ai jamais copié collé un fichier entier sans y pense, afin de ne pas nuire à la valeur académique que ce tp est censé me rapporter.
+
+L'IA a également été utilisée pour trouver des fautes d'ortographe dans le README certaines fois.
 
 # Projet Algorithmes et compléxités
 Ce projet est développé dans le cadre du cours Algorithmes et Compléxités III de l'ESGI.
+
+TOUTES LES MESURES SONT DANS src/mesures
 
 ## Contexte
 Le sujet principal de ce répo est de compléter les exercices du TP mis en pdf en racine du projet. Il est divisé en Parties contenant des exercices portant sur le thème de l'agorithmique répartie et les algorithmes et notions correspondants
@@ -51,12 +59,30 @@ L'horloge de lamport semble être majoritairement fortement inférieure au nombr
 ### Partie 2 Exercice 5
 
 Sur 10 graphes aléatoires, vérifiez que la racine obtient la somme et le maximum exacts et que le nombre de messages vaut 2|E|.
-On a lancé le PIF sur 10 graphes aléatoires de 6 à 30 sommets, avec les graines 0 à 9 et des valeurs tirées entre 1 et 100 (résultats dans results/exercice5.txt). À chaque fois la racine obtient la bonne somme et le bon maximum, et le nombre de messages vaut exactement 2|E|. C'est comme pour l'écho : chaque processus envoie un seul message à chacun de ses voisins, soit un msg, soit un ack vers son parent. Donc 1 arête = 2 messages.
+
+Après plusieurs lancement, à chaque fois la racine obtient la bonne somme et le bon maximum, et le nombre de messages vaut exactement 2|E|. C'est comme pour l'écho : chaque processus envoie un seul message à chacun de ses voisins, soit un msg, soit un ack vers son parent. Donc 1 arête = 2 messages.
+
 
 Combien de messages un non-racine attend-il, message du parent compris ? Ajoutez un paramètre erreur_cours=True qui reproduit ce comportement et exhibez un contre-exemple. Que fait une feuille avec ce code ?
-Avec ce code, un non-racine attend acks_needed - 1 messages, donc deg - 1 messages en comptant celui du parent. Il devrait en attendre deg, un par voisin, donc il lui en manque toujours un.
-Contre-exemple : une ligne 0 - 1 - 2 avec les valeurs 1, 2 et 3. Le processus 1 a 2 voisins donc il n'attend qu'un seul message. Le msg de son parent 0 suffit, il renvoie direct son ack avec la somme 2 sans attendre l'ack de 2. La racine obtient (3, 2) au lieu de (6, 3). Sur nos 10 graphes, avec erreur_cours=True la somme est fausse à chaque fois (par exemple 400 au lieu de 799 pour la graine 0).
+
+Avec ce code, un non-racine attend acks_needed - 1 messages, donc voisins - 1 messages en comptant celui du parent. Il devrait en attendre deg, un par voisin, donc il lui en manque toujours un.
+Contre-exemple : un réseau A - B - C avec les valeurs 1, 2 et 3. Le processus B a 2 voisins donc il n'attend qu'un seul message. Le msg de son parent A suffit, il renvoie direct son ack avec la somme 2 sans attendre l'ack de C. Sur nos 10 graphes, avec erreur_cours=True la somme est fausse à chaque fois
 Une feuille n'a qu'un voisin, donc elle attend 0 message. La boucle while ne s'exécute jamais : elle n'attend même pas le msg de son parent, son parent reste à None et elle envoie son ack à personne. Dans notre simulateur une feuille ne peut agir que quand elle reçoit un message, donc elle est réveillée par le msg de son parent et répond normalement. L'erreur se voit donc sur les processus qui ont au moins 2 voisins.
 
+
 Pourquoi le PIF permet-il de détecter la terminaison de la diffusion, et pas le PI seul ?
-Avec le PI seul, tout le monde reçoit le message mais rien ne revient vers la racine, donc elle ne sait jamais quand la diffusion est finie. Avec le PIF, un processus n'envoie son ack que quand il a reçu un message de tous ses voisins, donc quand tout son sous-arbre a reçu le message. Quand la racine a reçu tous ses acks, elle sait que tous les processus ont reçu son message. C'est la propriété de dépendance d'une vague : la décision dépend d'un événement de chaque processus.
+
+Le PI envoie le message à tout le réseau et s'arrête ici. Le PIF prend une étape de plus, de renvoyer un ACK au père dès la réception du message de tous les autres voisins. Ce qui fait que éventuellement, l'initiateur recevra tous les ACK de ces voisins qui auront reçus les ACK de leurs voisins etc... et pourra décider et savoir que le PIF à été envoyé à tout le réseau.
+
+### Partie 2 Exercice 6
+
+Retrouvez par le calcul les valeurs des deux premiers cas. Comparez la moyenne à n ln n et à nHn.
+
+Croissant : chaque identifiant k arrive chez le voisin suivant qui a k + 1, donc il est jeté direct. Ça fait 1 message pour chacun des n - 1 premiers. Le maximum lui fait tout le tour, donc n messages. Au total (n - 1) + n = 2n - 1, soit 19, 99 et 199.
+Décroissant : le processus en position i a l'identifiant n - 1 - i. Tous ceux qu'il croise après ont un identifiant plus petit jusqu'à la position 0 qui a le maximum, donc son message fait i + 1 sauts. Au total 1 + 2 + ... + n = n(n + 1)/2, soit 55, 1275 et 5050.
+Moyenne : on trouve presque exactement nHn (29,3, 225,0 et 518,7), à environ 1 % près. C'est un peu au-dessus de n ln n (23,0, 195,6 et 460,5) car Hn ≈ ln n + 0,577, donc il y a environ 0,577 x n d'écart. Ça s'explique parce qu'un identifiant fait k sauts seulement s'il est le plus grand des k processus qu'il traverse, ce qui arrive avec une probabilité 1/k. En additionnant on retombe sur nHn.
+
+
+Pourquoi aucun algorithme déterministe ne peut-il élire un leader sur un anneau anonyme ?
+
+Sur un anneau anonyme, l'impossibilité d'élire un seul leader de manière reproduisable (déterministe), où à chaque éxecution on reçoit le même résultat, vient du fait que les processus n'ont pas une manière d'élire un leader sans pouvoir les différencier sur le réseau. Afin de combattre cela, les processus reçoivent un ID unique qui sera utilisé pour les identifiés, et ensuite pour élire un leader commun.
