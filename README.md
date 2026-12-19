@@ -202,3 +202,32 @@ Sur le graphe sans chemin :
 Le bfs est en temps polynomial, donc STCON est dans P. Comme STCON est NL-complet, ça donne NL ⊆ P.
 Essayer toutes les branches c'est la façon naïve de simuler le non déterminisme, et ça explose : le temps est multiplié par environ 20 à chaque fois qu'on ajoute un sommet.
 Savitch simule aussi le non déterminisme de façon déterministe, mais en espace O(log² n). C'est le théorème de Savitch : NL ⊆ SPACE(log² n), et plus généralement NSPACE(s) ⊆ SPACE(s²). Ici Savitch est rapide parce que k = 3 pour n = 6, 7 et 8, et que le "et" s'arrête dès que la première moitié est fausse. La borne (2n)^k reste un pire cas.
+
+### Partie 3 Exercice 11
+
+Écrivez verifier_sat(formule, affectation). Complexité ?
+
+Une affectation est une liste où la case x contient la valeur de la variable x (la case 0 ne sert pas). On parcourt les clauses, et pour chaque clause on cherche un littéral vrai : x est vrai si la variable x vaut vrai, -x est vrai si elle vaut faux. Dès qu'une clause n'a aucun littéral vrai, on répond faux.
+Chaque littéral est lu au plus une fois, donc la complexité est en O(taille de la formule), c'est-à-dire linéaire dans le nombre total de littéraux.
+
+Écrivez sat_exhaustif(formule, nb_vars), qui renvoie une affectation satisfaisante ou None, et le nombre d'affectations essayées.
+
+On essaie les 2^n affectations possibles une par une, et on vérifie chacune avec verifier_sat. On renvoie la première qui marche avec le nombre d'essais, ou None et 2^n si aucune ne marche. Au pire le temps est donc en O(2^n × taille de la formule).
+
+Mesurez la vérification d'une affectation pour 20 variables et 85 clauses. Mesurez la résolution exhaustive d'une formule insatisfiable à 12, 16 et 20 variables. Estimez le temps pour 40 variables.
+
+Pour la vérification, on a tiré une formule de 20 variables et 85 clauses à 3 littéraux avec la graine 1 (résultats dans results/exercice11.txt). On a mesuré la moyenne sur 10000 vérifications :
+- affectation au hasard : 1,3 µs (elle est fausse, on s'arrête à la première clause fausse)
+- affectation satisfaisante : 13,4 µs (on lit les 85 clauses)
+
+Pour la résolution, il faut une formule qui est sûre d'être insatisfiable. On prend 4n clauses aléatoires et on ajoute les 8 clauses possibles sur x1, x2 et x3 (toutes les combinaisons de signes). Aucune affectation ne peut toutes les rendre vraies, donc sat_exhaustif doit essayer les 2^n affectations :
+- n = 12 : 4096 affectations, 0,008 s
+- n = 16 : 65536 affectations, 0,125 s
+- n = 20 : 1048576 affectations, 2,0 s
+
+Chaque affectation coûte environ 1,9 µs, et le temps est multiplié par 2 à chaque variable en plus. Pour 40 variables on estime 2^40 × 1,9 µs ≈ 2,1 millions de secondes, soit environ 24 jours.
+
+En quoi cette expérience illustre-t-elle la définition de NP par certificat ?
+
+Un problème est dans NP s'il existe un certificat de taille polynomiale qu'on peut vérifier en temps polynomial. Pour SAT, le certificat c'est l'affectation : 20 bits ici, et on la vérifie en 13 µs.
+Par contre sans certificat, il faut le trouver, et la seule méthode qu'on a c'est de parcourir les 2^n affectations. C'est 2 secondes pour 20 variables et environ 24 jours pour 40 variables. L'expérience montre bien la différence entre vérifier une solution (facile) et en trouver une (on ne sait pas le faire en temps polynomial), c'est toute la question P = NP.
