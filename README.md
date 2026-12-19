@@ -231,3 +231,36 @@ En quoi cette expérience illustre-t-elle la définition de NP par certificat ?
 
 Un problème est dans NP s'il existe un certificat de taille polynomiale qu'on peut vérifier en temps polynomial. Pour SAT, le certificat c'est l'affectation : 20 bits ici, et on la vérifie en 13 µs.
 Par contre sans certificat, il faut le trouver, et la seule méthode qu'on a c'est de parcourir les 2^n affectations. C'est 2 secondes pour 20 variables et environ 24 jours pour 40 variables. L'expérience montre bien la différence entre vérifier une solution (facile) et en trouver une (on ne sait pas le faire en temps polynomial), c'est toute la question P = NP.
+
+### Partie 3 Exercice 12
+
+Écrivez est_couverture(aretes, sommets). Pourquoi VERTEX COVER est-il dans NP ?
+
+On parcourt toutes les arêtes, et pour chaque arête (u, v) on regarde si u ou v est dans l'ensemble de sommets. Si une arête n'a aucune extrémité dedans, ce n'est pas une couverture.
+VERTEX COVER est dans NP parce qu'on a un certificat de taille polynomiale : l'ensemble des k sommets. Et on peut le vérifier en temps polynomial avec est_couverture, qui passe une seule fois sur chaque arête, donc en O(|E|).
+
+Montrez que C est une clique de G si et seulement si V \ C est une couverture du complémentaire Ḡ.
+
+On fait la preuve avec des équivalences, donc ça marche dans les deux sens :
+- C est une clique de G
+- ⇔ toute paire {u, v} de sommets de C est une arête de G
+- ⇔ aucune arête de Ḡ n'a ses deux extrémités dans C (car les arêtes de Ḡ sont exactement les paires qui ne sont pas dans G)
+- ⇔ toute arête de Ḡ a au moins une extrémité en dehors de C, c'est-à-dire dans V \ C
+- ⇔ V \ C est une couverture de Ḡ
+
+Comme |V \ C| = n − |C|, on obtient : G a une clique de taille k si et seulement si Ḡ a une couverture de taille n − k.
+On l'a aussi vérifié dans les tests : sur 30 graphes aléatoires, on tire des ensembles C au hasard et "C est une clique de G" donne toujours la même réponse que "V \ C couvre Ḡ".
+
+Écrivez reduction_clique_vc(n, aretes, k), qui renvoie (n, Ḡ, n − k). Complexité ?
+
+On calcule le complémentaire en parcourant toutes les paires (u, v) avec u < v, et on garde celles qui ne sont pas des arêtes de G. On met les arêtes de G dans un ensemble pour tester en O(1) si une paire est une arête. Il y a n(n − 1)/2 paires, donc la réduction est en O(n²), donc polynomiale.
+
+Écrivez les résolutions exhaustives a_une_clique et a_une_couverture. Vérifiez l'équivalence (G, k) ∈ CLIQUE ⇔ f(G, k) ∈ VERTEX COVER sur 300 instances aléatoires (n ≤ 7).
+
+Les deux fonctions essaient tous les ensembles de k sommets (avec combinations) et regardent si l'un d'eux est une clique, ou une couverture.
+On a tiré 300 instances avec la graine 1 (résultats dans results/exercice12.txt) : n entre 1 et 7, p tiré au hasard entre 0 et 1, et k entre 0 et n. Il y a entre 40 et 46 instances pour chaque n, 208 instances où la réponse est oui et 92 où c'est non. CLIQUE et VERTEX COVER après réduction donnent la même réponse sur les 300 instances.
+
+CLIQUE est NP-complet. Que peut-on conclure pour VERTEX COVER ? Pourquoi la réduction doit-elle aller de CLIQUE vers VERTEX COVER et pas l'inverse ?
+
+On a CLIQUE ≤p VERTEX COVER, donc si on savait résoudre VERTEX COVER en temps polynomial, on résoudrait aussi CLIQUE en temps polynomial (on fait la réduction puis on résout). VERTEX COVER est donc au moins aussi dur que CLIQUE, il est NP-difficile. Comme il est aussi dans NP (question 1), VERTEX COVER est NP-complet.
+La réduction doit aller du problème qu'on sait difficile vers le nouveau problème. Dans l'autre sens, VERTEX COVER ≤p CLIQUE montrerait seulement que VERTEX COVER n'est pas plus dur que CLIQUE, et ça ne dit rien sur sa difficulté (un problème facile se réduit aussi à CLIQUE).
