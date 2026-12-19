@@ -1,0 +1,19 @@
+Exercice 4 - Vague d'echo, initiateur 0
+delai_max = 10, graphe genere avec la graine 1, reseau avec les graines [1, 2, 3, 4, 5]
+
+n   | |E| | graine | messages | 2|E| | horloge decision | meme arbre qu'avec la graine 1
+10  | 15  | 1      | 30       | 30   | 18               | True
+10  | 15  | 2      | 30       | 30   | 18               | False
+10  | 15  | 3      | 30       | 30   | 21               | False
+10  | 15  | 4      | 30       | 30   | 18               | True
+10  | 15  | 5      | 30       | 30   | 20               | False
+50  | 120 | 1      | 240      | 240  | 52               | True
+50  | 120 | 2      | 240      | 240  | 41               | False
+50  | 120 | 3      | 240      | 240  | 55               | False
+50  | 120 | 4      | 240      | 240  | 49               | False
+50  | 120 | 5      | 240      | 240  | 43               | False
+100 | 300 | 1      | 600      | 600  | 55               | True
+100 | 300 | 2      | 600      | 600  | 52               | False
+100 | 300 | 3      | 600      | 600  | 60               | False
+100 | 300 | 4      | 600      | 600  | 55               | False
+100 | 300 | 5      | 600      | 600  | 58               | False
