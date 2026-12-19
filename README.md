@@ -48,7 +48,7 @@ Si un arbre contient un cycle et qu'on lance la vague arbre dessus, cela va fair
 ### Partie 1 Exercice 4
 
 4.3 : Comparez à 2|E|.
-Le nombre de message, comme le cours l'indique, est de 2E ou E = vertex/nb messages. Chaque processus envoie 1 message à tous ses voisins, et en reçoit 1 de chaque voisin. Donc 1 arrête = 2 Messages donc 2 |E|
+Le nombre de message, comme le cours l'indique, est de 2E où E = vertex/nb connexions. Chaque processus envoie 1 message à tous ses voisins, et en reçoit 1 de chaque voisin. Donc 1 arrête = 2 Messages donc 2 |E|
 
 Changez la graine. L’arbre couvrant change-t-il ? Le nombre de messages ?
 L'arbre couvrant change avec la graine. L'ordre des messages changent, mais arrivé à la fin de l'algorithme, le nombre total de messages reste comme indiqué, 2|E|.
@@ -264,3 +264,32 @@ CLIQUE est NP-complet. Que peut-on conclure pour VERTEX COVER ? Pourquoi la réd
 
 On a CLIQUE ≤p VERTEX COVER, donc si on savait résoudre VERTEX COVER en temps polynomial, on résoudrait aussi CLIQUE en temps polynomial (on fait la réduction puis on résout). VERTEX COVER est donc au moins aussi dur que CLIQUE, il est NP-difficile. Comme il est aussi dans NP (question 1), VERTEX COVER est NP-complet.
 La réduction doit aller du problème qu'on sait difficile vers le nouveau problème. Dans l'autre sens, VERTEX COVER ≤p CLIQUE montrerait seulement que VERTEX COVER n'est pas plus dur que CLIQUE, et ça ne dit rien sur sa difficulté (un problème facile se réduit aussi à CLIQUE).
+
+### Partie 3 Exercice 13
+
+Pour une formule 2-CNF, la clause (a ∨ b) donne les arcs ¬a → b et ¬b → a. Écrivez la construction du graphe d'implication.
+
+Le graphe a 2n sommets, un pour chaque littéral : x devient le sommet 2(x − 1) et ¬x le sommet 2(x − 1) + 1. Pour chaque clause (a ∨ b), on ajoute l'arc ¬a → b et l'arc ¬b → a. Ça veut dire "si a est faux alors b doit être vrai", et pareil dans l'autre sens. Une clause avec un seul littéral (a) se lit comme (a ∨ a), ce qui donne juste l'arc ¬a → a.
+
+Calculez les composantes fortement connexes (Kosaraju ou Tarjan, version itérative). La formule est satisfiable si et seulement si aucune variable x n'est dans la même composante que ¬x. Déduisez une affectation de l'ordre topologique des composantes. Écrivez deux_sat(formule, nb_vars).
+
+On a pris Kosaraju en version itérative (avec des piles, pour ne pas dépasser la limite de récursion de Python sur les grands graphes). On fait un premier parcours en profondeur pour avoir l'ordre de fin des sommets, puis un deuxième parcours sur le graphe inversé en prenant les sommets dans l'ordre de fin inverse. Chaque parcours du deuxième passage donne une composante, et les composantes sortent numérotées dans l'ordre topologique.
+Si x et ¬x sont dans la même composante, il y a un chemin de x vers ¬x et de ¬x vers x, donc x ne peut être ni vrai ni faux, et la formule est insatisfiable. Sinon, on met x à vrai si la composante de x vient après celle de ¬x dans l'ordre topologique. Comme ça on ne va jamais d'un littéral vrai vers un littéral faux.
+On a testé que la version itérative marche sur un chemin de 50000 sommets sans erreur de récursion.
+
+Vérifiez l'accord avec sat_exhaustif sur 300 formules aléatoires et vérifiez chaque affectation renvoyée.
+
+On a tiré 300 formules 2-CNF avec la graine 1 (résultats dans results/exercice13.txt), avec entre 2 et 10 variables et entre 1 et 3 × nb_vars clauses. Il y en a 222 satisfiables et 78 insatisfiables. deux_sat donne la même réponse que sat_exhaustif sur les 300 formules, et les 222 affectations renvoyées sont toutes correctes d'après verifier_sat.
+
+Mesurez deux_sat pour 100 000 variables avec 50 000 puis 200 000 clauses. Comparez aux temps de l'exercice 11.
+
+Avec la graine 1 :
+- 50000 clauses : satisfiable (affectation vérifiée), 0,37 s
+- 200000 clauses : insatisfiable, 0,70 s
+
+Avec 4 fois plus de clauses le temps a seulement doublé, c'est normal car deux_sat est linéaire en O(n + m) : on construit le graphe puis on fait deux parcours. À l'exercice 11, sat_exhaustif mettait déjà 2 s pour 20 variables, et on estimait environ 24 jours pour 40 variables. Ici on traite 100000 variables en moins d'une seconde. La différence c'est que la recherche exhaustive est en 2^n, alors que 2-SAT est en temps linéaire.
+
+2-SAT est NL-complet, 3-SAT est NP-complet. Pourquoi le graphe d'implication ne s'applique-t-il plus avec des clauses de trois littéraux ?
+
+Avec deux littéraux, (a ∨ b) veut dire "si a est faux alors b est vrai" : une seule condition donne une seule conséquence, donc un arc entre deux littéraux. Avec trois littéraux, (a ∨ b ∨ c) veut dire "si a est faux alors b ou c est vrai", et "b ou c" n'est pas un littéral, donc pas un sommet. Pour avoir un littéral il faut deux conditions en même temps : ¬a ∧ ¬b → c. Un arc ne peut pas représenter une implication avec deux conditions, il faudrait des hyperarcs, et on perd la propriété des chemins qui permet de résoudre en temps linéaire.
+C'est cohérent avec les classes : 2-SAT est NL-complet donc dans P, alors que 3-SAT est NP-complet, et si on trouvait un algorithme polynomial pour 3-SAT on aurait P = NP.

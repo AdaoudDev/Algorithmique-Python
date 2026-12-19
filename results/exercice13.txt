@@ -1,0 +1,11 @@
+Exercice 13 : 2-SAT
+
+13.3 accord avec sat_exhaustif sur 300 formules 2-CNF aleatoires (graine 1)
+nb_vars entre 2 et 10, nb_clauses entre 1 et 3 x nb_vars
+satisfiables : 222, insatisfiables : 78
+meme reponse que sat_exhaustif : 300 / 300
+affectations renvoyees correctes (verifier_sat) : 222 / 222
+
+13.4 deux_sat sur 100000 variables (graine 1)
+50000 clauses : satisfiable, affectation correcte : True, 0.368 s
+200000 clauses : insatisfiable, 0.696 s
