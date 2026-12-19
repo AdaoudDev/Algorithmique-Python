@@ -1,0 +1,22 @@
+Exercice 8.2 - Election par echo avec extinction, graphe complet, tous initiateurs
+delai_max = 10, graines [1, 2, 3]
+
+n  | |E| | graine | messages | 2|E| | leader
+10 | 45  | 1      | 259      | 90   | [9]
+10 | 45  | 2      | 275      | 90   | [9]
+10 | 45  | 3      | 227      | 90   | [9]
+20 | 190 | 1      | 1479     | 380  | [19]
+20 | 190 | 2      | 1785     | 380  | [19]
+20 | 190 | 3      | 1479     | 380  | [19]
+40 | 780 | 1      | 8135     | 1560 | [39]
+40 | 780 | 2      | 8059     | 1560 | [39]
+40 | 780 | 3      | 8553     | 1560 | [39]
+
+Exercice 8.3 - Ligne 0 - 1 - ... - (n-1), tous initiateurs a t = 0
+delai 1 vers la gauche, 1000 vers la droite (aucun tirage aleatoire)
+
+n  | |E| | messages | 2|E| | vague isolee | n x |E| | n^2/2 | leader
+10 | 9   | 71       | 18   | 18           | 90      | 50    | [9]
+20 | 19  | 246      | 38   | 38           | 380     | 200   | [19]
+40 | 39  | 896      | 78   | 78           | 1560    | 800   | [39]
+80 | 79  | 3396     | 158  | 158          | 6320    | 3200  | [79]

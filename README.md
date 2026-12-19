@@ -115,3 +115,22 @@ Avec n - 1 et n - 2 en panne, c'est n - 3 qui gagne. On obtient 16, 81 et 361 me
 - OK : seuls les processus de 1 à n - 3 répondent : 1 + 2 + ... + (n - 3) = (n - 2)(n - 3)/2.
 - COORDINATOR : n - 3 l'envoie aux n - 1 autres.
 Au total n(n - 1)/2 - 1 + (n - 2)(n - 3)/2 + (n - 1) = (n - 1)², soit 16, 81 et 361.
+
+### Partie 2 Exercice 8
+
+Sur un graphe complet de 10, 20 et 40 processus, tous initiateurs, mesurez les messages et comparez à 2|E|.
+On a lancé EchoExtinction sur des graphes complets avec tous les processus initiateurs, delai_max = 10 et les graines 1 à 3 (résultats dans results/exercice8.txt). Le leader élu est toujours le plus grand identifiant (9, 19 et 39).
+- n = 10 : entre 227 et 275 messages, pour 2|E| = 90
+- n = 20 : entre 1479 et 1785 messages, pour 2|E| = 380
+- n = 40 : entre 8059 et 8553 messages, pour 2|E| = 1560
+On envoie donc environ 3 à 5 fois 2|E|. 2|E| c'est le coût d'un seul écho, mais ici toutes les vagues démarrent en même temps et les petites vagues ont le temps de se propager un peu avant d'être éteintes par une vague plus grande. Le nombre de messages change avec la graine car ça dépend de l'ordre dans lequel les vagues arrivent chez chaque processus.
+
+Le cours annonce O(n·|E|) messages au pire. Construisez le cas suivant : ligne 0 − 1 − ... − (n − 1), tous initiateurs à l'instant 0, délai 1 vers la gauche et 1000 vers la droite. Ajoutez au simulateur un paramètre delai(src, dst). Mesurez pour n = 10, 20, 40 et 80. Quel est l'ordre de grandeur ? La borne du cours est-elle atteinte ? Que vaut le coût d'une vague isolée ?
+On a ajouté un paramètre delai au Reseau : si on lui donne une fonction delai(src, dst), elle remplace le tirage aléatoire. Ici delai vaut 1 si dst < src et 1000 sinon, donc il n'y a plus de hasard.
+- n = 10 : 71 messages
+- n = 20 : 246 messages
+- n = 40 : 896 messages
+- n = 80 : 3396 messages
+Ça suit exactement (n² + 5n − 8)/2, donc l'ordre de grandeur est n². Vu que sur une ligne |E| = n − 1, n² c'est à peu près n·|E|, donc la borne du cours est atteinte en ordre de grandeur, avec une constante d'environ 1/2 (le rapport messages / (n·|E|) passe de 0,79 à 0,54 et tend vers 1/2).
+Ça vient du fait que vers la gauche les vagues arrivent dans l'ordre croissant : le processus j reçoit d'abord la vague j + 1, puis j + 2, etc. Chaque nouvelle vague est plus grande que la précédente donc il la rejoint à chaque fois et la propage. Chaque vague w fait donc w sauts avant de s'éteindre, et 1 + 2 + ... + (n − 1) ≈ n²/2.
+Une vague isolée (un seul initiateur) coûte 2|E| = 2(n − 1) messages, soit 18, 38, 78 et 158. C'est juste un écho normal, donc linéaire en n.

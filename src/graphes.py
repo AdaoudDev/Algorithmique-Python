@@ -27,6 +27,13 @@ def graphe_complet(n):
     return g
 
 
+def ligne(n):
+    g = {}
+    for i in range(n):
+        g[i] = [j for j in (i - 1, i + 1) if 0 <= j < n]
+    return g
+
+
 def arbre_aleatoire(n, graine):
     rng = random.Random(graine)
     g = {i: [] for i in range(n)}

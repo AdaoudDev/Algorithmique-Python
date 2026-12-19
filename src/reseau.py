@@ -3,10 +3,11 @@ import random
 
 
 class Reseau:
-    def __init__(self, processus, graine, delai_max, pannes=None):
+    def __init__(self, processus, graine, delai_max, pannes=None, delai=None):
         self.processus = processus
         self.graine = graine
         self.delai_max = delai_max
+        self.delai = delai
         self.rng = random.Random(graine)
 
         self.file_evenements = [] 
@@ -24,7 +25,10 @@ class Reseau:
         self.numero += 1
 
     def envoyer(self, src, dest, contenu, estampille):
-        delai = self.rng.randint(1, self.delai_max)
+        if self.delai is None:
+            delai = self.rng.randint(1, self.delai_max)
+        else:
+            delai = self.delai(src, dest)
         arrivee = max(self.temps + delai, self.derniere_arrivee.get((src, dest), 0))
         self.derniere_arrivee[(src, dest)] = arrivee
         self.messages += 1
