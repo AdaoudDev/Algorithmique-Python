@@ -9,7 +9,12 @@ L'IA a également été utilisée pour trouver des fautes d'ortographe dans le R
 # Projet Algorithmes et compléxités
 Ce projet est développé dans le cadre du cours Algorithmes et Compléxités III de l'ESGI.
 
-TOUTES LES MESURES SONT DANS src/mesures
+TOUTES LES MESURES SONT DANS src/mesures et leurs resultats dans /results
+
+```bash
+python3 -m unittest discover -s tests 
+```
+pour les tests
 
 ## Contexte
 Le sujet principal de ce répo est de compléter les exercices du TP mis en pdf en racine du projet. Il est divisé en Parties contenant des exercices portant sur le thème de l'agorithmique répartie et les algorithmes et notions correspondants
