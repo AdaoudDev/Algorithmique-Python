@@ -86,3 +86,32 @@ Moyenne : on trouve presque exactement nHn (29,3, 225,0 et 518,7), à environ 1 
 Pourquoi aucun algorithme déterministe ne peut-il élire un leader sur un anneau anonyme ?
 
 Sur un anneau anonyme, l'impossibilité d'élire un seul leader de manière reproduisable (déterministe), où à chaque éxecution on reçoit le même résultat, vient du fait que les processus n'ont pas une manière d'élire un leader sans pouvoir les différencier sur le réseau. Afin de combattre cela, les processus reçoivent un ID unique qui sera utilisé pour les identifiés, et ensuite pour élire un leader commun.
+
+
+### Partie 2 Exercice 7
+
+Quelle valeur de T garantit qu'un processus vivant a le temps de répondre ? Quelle hypothèse sur le réseau cela suppose-t-il ?
+Il faut T ≥ 2 x delai_max. Le ELECTION met au pire delai_max pour arriver, et le OK met au pire delai_max pour revenir, donc un aller-retour prend au plus 2 x delai_max. 
+
+Ça suppose que le réseau est synchrone : les délais des messages sont bornés et on connaît cette borne à l'avance. Sinon on ne peut jamais savoir si un processus est en panne ou juste lent.
+
+
+Le leader n - 1 est en panne. Mesurez les messages quand la panne est détectée par le processus 0, puis par le processus n - 2, pour n = 5, 10 et 20. Retrouvez les formules.
+On a lancé Bully sur un réseau complet avec delai_max = 10, T = 20 et les graines 1 à 3 (résultats dans results/exercice7.txt). Les messages envoyés au processus en panne sont comptés. On obtient les mêmes valeurs pour toutes les graines :
+- détection par 0 : 20, 90 et 380 messages
+- détection par n - 2 : 5, 10 et 20 messages
+
+Détection par 0 :
+- ELECTION : chaque processus vivant i envoie un ELECTION à tous ceux au-dessus de lui, donc n - 1 - i messages. Au total (n - 1) + (n - 2) + ... + 1 = n(n - 1)/2.
+- OK : chaque processus vivant i ≥ 1 répond OK aux i processus en dessous de lui (n - 1 en panne ne répond pas). Au total 1 + 2 + ... + (n - 2) = (n - 1)(n - 2)/2.
+- COORDINATOR : n - 2 gagne et l'envoie aux n - 1 autres.
+Au total n(n - 1)/2 + (n - 1)(n - 2)/2 + (n - 1) = n(n - 1), soit 20, 90 et 380.
+
+Détection par n - 2 : il envoie un seul ELECTION à n - 1 qui ne répond pas, puis il envoie COORDINATOR aux n - 1 autres. Au total 1 + (n - 1) = n, soit 5, 10 et 20.
+
+Recommencez avec deux pannes (n - 1 et n - 2), détection par le processus 0.
+Avec n - 1 et n - 2 en panne, c'est n - 3 qui gagne. On obtient 16, 81 et 361 messages, toujours pareil pour toutes les graines.
+- ELECTION : pareil que avant mais n - 2 ne relance pas d'élection, donc il manque son message vers n - 1 : n(n - 1)/2 - 1.
+- OK : seuls les processus de 1 à n - 3 répondent : 1 + 2 + ... + (n - 3) = (n - 2)(n - 3)/2.
+- COORDINATOR : n - 3 l'envoie aux n - 1 autres.
+Au total n(n - 1)/2 - 1 + (n - 2)(n - 3)/2 + (n - 1) = (n - 1)², soit 16, 81 et 361.
