@@ -48,3 +48,15 @@ L'arbre couvrant change avec la graine. L'ordre des messages changent, mais arri
 Relevez l’horloge de Lamport de la décision et comparez-la au nombre de messages. Pourquoi
 est-elle plus petite ?
 L'horloge de lamport semble être majoritairement fortement inférieure au nombre de messages. Cela est dû au fait que beaucoup de messages sont envoyés en parallèle entre plusieurs procéssus et donc sont concurrents.
+### Partie 2 Exercice 5
+
+Sur 10 graphes aléatoires, vérifiez que la racine obtient la somme et le maximum exacts et que le nombre de messages vaut 2|E|.
+On a lancé le PIF sur 10 graphes aléatoires de 6 à 30 sommets, avec les graines 0 à 9 et des valeurs tirées entre 1 et 100 (résultats dans results/exercice5.txt). À chaque fois la racine obtient la bonne somme et le bon maximum, et le nombre de messages vaut exactement 2|E|. C'est comme pour l'écho : chaque processus envoie un seul message à chacun de ses voisins, soit un msg, soit un ack vers son parent. Donc 1 arête = 2 messages.
+
+Combien de messages un non-racine attend-il, message du parent compris ? Ajoutez un paramètre erreur_cours=True qui reproduit ce comportement et exhibez un contre-exemple. Que fait une feuille avec ce code ?
+Avec ce code, un non-racine attend acks_needed - 1 messages, donc deg - 1 messages en comptant celui du parent. Il devrait en attendre deg, un par voisin, donc il lui en manque toujours un.
+Contre-exemple : une ligne 0 - 1 - 2 avec les valeurs 1, 2 et 3. Le processus 1 a 2 voisins donc il n'attend qu'un seul message. Le msg de son parent 0 suffit, il renvoie direct son ack avec la somme 2 sans attendre l'ack de 2. La racine obtient (3, 2) au lieu de (6, 3). Sur nos 10 graphes, avec erreur_cours=True la somme est fausse à chaque fois (par exemple 400 au lieu de 799 pour la graine 0).
+Une feuille n'a qu'un voisin, donc elle attend 0 message. La boucle while ne s'exécute jamais : elle n'attend même pas le msg de son parent, son parent reste à None et elle envoie son ack à personne. Dans notre simulateur une feuille ne peut agir que quand elle reçoit un message, donc elle est réveillée par le msg de son parent et répond normalement. L'erreur se voit donc sur les processus qui ont au moins 2 voisins.
+
+Pourquoi le PIF permet-il de détecter la terminaison de la diffusion, et pas le PI seul ?
+Avec le PI seul, tout le monde reçoit le message mais rien ne revient vers la racine, donc elle ne sait jamais quand la diffusion est finie. Avec le PIF, un processus n'envoie son ack que quand il a reçu un message de tous ses voisins, donc quand tout son sous-arbre a reçu le message. Quand la racine a reçu tous ses acks, elle sait que tous les processus ont reçu son message. C'est la propriété de dépendance d'une vague : la décision dépend d'un événement de chaque processus.
