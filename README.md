@@ -36,3 +36,15 @@ Combien de procéssus décident
 
 Que se passe-t-il si le réseau contient un cycle ?
 Si un arbre contient un cycle et qu'on lance la vague arbre dessus, cela va faire que les derniers points ne répondent plus car ils ont au moins 2 voisins qui n'auront pas répondu entre eux. Cela fait une attente infinie, car ils s'attendent entre eux pour répondre, et l vague ne répond plus à la première caractéristique de durée où elle doit se terminer en temps fini.
+
+### Partie 1 Exercice 4
+
+4.3 : Comparez à 2|E|.
+Le nombre de message, comme le cours l'indique, est de 2E ou E = vertex/nb messages. Chaque processus envoie 1 message à tous ses voisins, et en reçoit 1 de chaque voisin. Donc 1 arrête = 2 Messages donc 2 |E|
+
+Changez la graine. L’arbre couvrant change-t-il ? Le nombre de messages ?
+L'arbre couvrant change avec la graine. L'ordre des messages changent, mais arrivé à la fin de l'algorithme, le nombre total de messages reste comme indiqué, 2|E|.
+
+Relevez l’horloge de Lamport de la décision et comparez-la au nombre de messages. Pourquoi
+est-elle plus petite ?
+L'horloge de lamport semble être majoritairement fortement inférieure au nombre de messages. Cela est dû au fait que beaucoup de messages sont envoyés en parallèle entre plusieurs procéssus et donc sont concurrents.
