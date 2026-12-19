@@ -1,0 +1,8 @@
+Bonus - Hirschberg-Sinclair sur un anneau bidirectionnel, tous initiateurs
+delai_max = 10, graine du reseau 1, 50 permutations tirees avec la graine 1
+HS : tous les messages (sondes + reponses), CR : messages d'election seulement
+
+n   | HS moyenne | HS max | HS croissant | HS decroissant | 8 n log2 n | CR moyenne | CR pire n(n+1)/2
+16  | 207.4      | 242    | 136          | 136            | 512        | 52.3       | 136
+64  | 1233.2     | 1373   | 568          | 568            | 3072       | 296.3      | 2080
+256 | 6475.2     | 6920   | 2296         | 2296           | 16384      | 1539.0     | 32896
